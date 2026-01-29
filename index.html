@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Eaman ji 💗</title>
+    <style>
+        body {
+            margin:0;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: 0.5s;
+        }
+        h1, h2, h3, p {
+            margin: 10px;
+            color: #c71585;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #ff1493; }
+        #message { margin-top: 30px; font-size: 1.2rem; min-height: 60px; }
+        .hidden { display: none; }
+        .gift {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            margin: 15px;
+            background: pink;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 2rem;
+            line-height: 80px;
+            transition: 0.3s;
+        }
+        .gift:hover { transform: scale(1.2); background: #ffb6c1; }
+        .popup {
+            position: fixed;
+            top:50%; left:50%;
+            transform: translate(-50%, -50%);
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.3);
+            display:none;
+            width: 80%;
+            max-width: 400px;
+            text-align:center;
+        }
+        .popup p { color:#c71585; font-weight:bold; }
+        .popup .close {
+            margin-top:15px;
+            padding:8px 20px;
+            background:#ff69b4;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+        .note {
+            display:inline-block;
+            padding:30px;
+            background:#ffe4e1;
+            border-radius:20px;
+            cursor:pointer;
+            font-size:2rem;
+            margin-top:40px;
+        }
+        .final {
+            font-size:1.5rem;
+            font-weight:bold;
+            color:#c71585;
+            display:none;
+            margin-top:50px;
+        }
+        .loading-text {
+            font-size:1.5rem;
+            color:#c71585;
+            margin-top:30px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STEP 1: FRONT PAGE -->
+    <div id="step1">
+        <h1>Sorry Eaman ji 🛐🙏</h1>
+        <p>Click below to start 💗</p>
+        <button class="btn" onclick="startMeasuring()">Start</button>
+    </div>
+
+    <!-- STEP 2: MEASURING CUTENESS -->
+    <div id="step2" class="hidden">
+        <p class="loading-text" id="loadingText">Measuring Cuteness...</p>
+    </div>
+
+    <!-- STEP 3: GIFT PAGE -->
+    <div id="step3" class="hidden">
+        <h2>Cuteness Overload! 🎀</h2>
+        <p>Open the gifts 💝</p>
+        <div class="gift" onclick="openGift(0)">🎁</div>
+        <div class="gift" onclick="openGift(1)">🎁</div>
+        <div class="gift" onclick="openGift(2)">🎁</div>
+    </div>
+
+    <!-- POPUP FOR GIFTS -->
+    <div class="popup" id="popup">
+        <p id="popupText"></p>
+        <button class="close" onclick="closePopup()">Close</button>
+    </div>
+
+    <!-- STEP 4: NOTE -->
+    <div id="step4" class="hidden">
+        <h2>Special Note 📝💗</h2>
+        <div class="note" onclick="openNote()">📩 Open Note</div>
+        <div id="noteContent" class="hidden">
+            <p>My dearest Eaman Malik, I am so sorry from the bottom of my heart. Every moment I think of you, I regret the mistake and wish to make it up with love and care. 💗🤧</p>
+            <button class="btn" onclick="showFinal()">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: FINAL PAGE -->
+    <div id="step5" class="final">
+        Maaf kar do Eaman ji 💗🤧😭<br>
+        Love you so much 💗🌹🫂
+    </div>
+
+    <script>
+        // STEP 2: Measuring Cuteness animation
+        function startMeasuring(){
+            document.getElementById("step1").classList.add("hidden");
+            document.getElementById("step2").classList.remove("hidden");
+            let loadingText = document.getElementById("loadingText");
+            let dots = 0;
+            let interval = setInterval(()=>{
+                dots = (dots+1)%4;
+                loadingText.innerText = "Measuring Cuteness" + ".".repeat(dots);
+            },500);
+            // after 3 seconds, go to step 3
+            setTimeout(()=>{
+                clearInterval(interval);
+                document.getElementById("step2").classList.add("hidden");
+                document.getElementById("step3").classList.remove("hidden");
+            },3000);
+        }
+
+        // STEP 3: Gifts
+        const giftMessages = [
+            "Eaman, every little thing I did without thinking, I’m so sorry 💗",
+            "Please forgive me, my love, I promise to make it up 🥺💕",
+            "I never meant to hurt you, Eaman Malik, truly sorry 💖"
+        ];
+        function openGift(index){
+            document.getElementById("popupText").innerText = giftMessages[index];
+            document.getElementById("popup").style.display = "block";
+        }
+        function closePopup(){
+            document.getElementById("popup").style.display = "none";
+        }
+
+        // STEP 4: Note
+        function showNoteStep(){
+            document.getElementById("step3").classList.add("hidden");
+            document.getElementById("step4").classList.remove("hidden");
+        }
+
+        function openNote(){
+            document.getElementById("noteContent").classList.remove("hidden");
+        }
+
+        // STEP 5: Final
+        function showFinal(){
+            document.getElementById("step4").classList.add("hidden");
+            document.getElementById("step5").style.display = "block";
+        }
+
+        // Make clicking all gifts go to note page
+        let giftsOpened = 0;
+        const gifts = document.querySelectorAll('.gift');
+        gifts.forEach(g=>{
+            g.addEventListener('click', ()=>{
+                giftsOpened++;
+                if(giftsOpened >= 3){
+                    setTimeout(showNoteStep, 500); // small delay for popup close
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
